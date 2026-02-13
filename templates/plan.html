@@ -1,0 +1,48 @@
+
+<!-- templates/plan.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ plan.name }} — {{ name }}</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; }
+    h1, h2 { margin-bottom: 8px; }
+    .week { margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid #ddd; }
+    .day { margin-left: 12px; }
+    .type { font-weight: bold; }
+    .muted { color: #666; }
+    .grid { display: grid; grid-template-columns: 160px 1fr; gap: 8px 16px; align-items: start; }
+    .pill { padding: 2px 8px; border-radius: 999px; background: #f3f3f3; display: inline-block; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <h1>{{ plan.name }}</h1>
+  <p class="muted">Runner: {{ name }} • Duration: {{ plan.duration_weeks }} weeks</p>
+
+  {% if plan.weeks and plan.weeks|length > 0 %}
+    {% for wk in plan.weeks %}
+      <div class="week">
+        <h2>Week {{ wk.week }}</h2>
+        <div class="grid">
+          {% for d in wk.days %}
+            <div><span class="pill">{{ d.day }}</span></div>
+            <div class="day">
+              <div class="type">{{ d.workout.type }}</div>
+              {% if d.workout.description %}
+                <div class="muted">{{ d.workout.description }}</div>
+            {% endif %}
+            {% set dur = d.workout.base_duration %}
+            {% if d.workout.type != "Rest" and d.workout.type != "Race Day" %}
+                <div>Duration: {{ dur if dur is not none else "-" }}{% if dur is not none %} min{% endif %}</div>
+            {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p>No weeks found in this plan.</p>
+  {% endif %}
+</body>
+</html>
