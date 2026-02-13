@@ -5,6 +5,14 @@ at = {
     "description": "easy aerobic run",
 
 }
+
+rec = {
+    "type": "Recovery Run",
+    "intensity": 0,
+    "duration_mulitplier": 0.03,
+    "description": "very slow recovery run",
+ 
+ }
 vo2_1 = {
     "type": "VO2 Max Intervals",
     "intensity": 3,
@@ -66,6 +74,20 @@ def build_at_run(level, weekly_mileage):
         "intensity": at["intensity"],
         "duration": duration,
         "description": at["description"]
+    }
+
+def build_rec_run(level, weekly_mileage):
+    """
+    level: 1-5
+    weekly_mileage: total mileage for the week
+    """
+    duration = weekly_mileage * (0.03 * level)  # AT1 = 5% W, AT2 = 10% W, etc.
+    
+    return {
+        "type": f"REC{level} - {rec['type']}",
+        "intensity": rec["intensity"],
+        "duration": duration,
+        "description": rec["description"]
     }
 
 workout_map = {
