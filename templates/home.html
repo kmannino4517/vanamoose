@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -20,13 +19,10 @@
 
     <h2>Available Training Plans</h2>
     <div class="btnrow">
-        {{ url_for(Beginner 5K Plan)/a>}}
-        {{ url_for(Intermediate 5K Plan)/a>}}
-        {{ url_for(Advanced 5K Plan)/a>}}
-        {{ url_for(Generate a Custom Plan)/a>}}
+        <a href="{{ url_for('beginner_5k') }}" class="btn btn-beginner">Beginner 5K Plan</a>
+        <a href="{{ url_for('intermediate_5k') }}" class="btn btn-intermediate">Intermediate 5K Plan</a>
+        <a href="{{ url_for('advanced_5k') }}" class="btn btn-advanced">Advanced 5K Plan</a>
+        <a href="{{ url_for('custom_plan') }}" class="btn btn-generate">Generate a Custom Plan</a>
     </div>
 </body>
 </html>
-
-
-
